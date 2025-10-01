@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Data - Pipe Investigation Ball</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-search"></i>
+                <span>Pipe Investigation Ball</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="analysis.html" class="nav-link active">Analysis</a></li>
+                <li><a href="pipe-mapping.html" class="nav-link">Pipe Mapping</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+                <li><button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="analysis-header">
+            <h1>Pipe Analysis Dashboard</h1>
+            <div class="analysis-controls">
+                <div class="filter-group">
+                    <label for="ballSelect">Select Ball:</label>
+                    <select id="ballSelect">
+                        <option value="all">All Balls</option>
+                        <option value="001">Ball #001</option>
+                        <option value="002">Ball #002</option>
+                        <option value="003">Ball #003</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dateRange">Date Range:</label>
+                    <input type="date" id="dateRange">
+                </div>
+                <button class="refresh-btn" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh Data
+                </button>
+            </div>
+        </section>
+
+        <section class="analysis-grid">
+            <!-- Real-time Status -->
+            <div class="analysis-card">
+                <h3><i class="fas fa-broadcast-tower"></i> Real-time Status</h3>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="status-label">Current Position</span>
+                        <span class="status-value" id="currentPosition">150m</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Speed</span>
+                        <span class="status-value">2.5 m/s</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Temperature</span>
+                        <span class="status-value">18°C</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Pressure</span>
+                        <span class="status-value">2.3 bar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distance Calculation -->
+            <div class="analysis-card">
+                <h3><i class="fas fa-ruler"></i> Distance Calculation</h3>
+                <div class="distance-calculator">
+                    <div class="calc-input">
+                        <label for="startPoint">Starting Point (m):</label>
+                        <input type="number" id="startPoint" value="0" min="0">
+                    </div>
+                    <div class="calc-input">
+                        <label for="currentPoint">Current Position (m):</label>
+                        <input type="number" id="currentPoint" value="150" min="0">
+                    </div>
+                    <button onclick="calculateDistance()" class="calc-btn">
+                        <i class="fas fa-calculator"></i>
+                        Calculate Distance
+                    </button>
+                    <div class="calc-result">
+                        <span class="result-label">Distance Traveled:</span>
+                        <span class="result-value" id="distanceResult">0m</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leak Detection -->
+            <div class="analysis-card">
+                <h3><i class="fas fa-tint"></i> Leak Detection</h3>
+                <div class="leak-list">
+                    <div class="leak-item">
+                        <div class="leak-info">
+                            <span class="leak-location">Position: 150m</span>
+                            <span class="leak-severity high">High Severity</span>
+                        </div>
+                        <div class="leak-details">
+                            <span>Flow Rate: 2.3 L/min</span>
+                            <span>Detected: 2 hours ago</span>
+                        </div>
+                        <button class="action-btn-small" onclick="viewLeakDetails(150)">
+                            <i class="fas fa-eye"></i>
+                            View Details
+                        </button>
+                    </div>
+                    <div class="leak-item">
+                        <div class="leak-info">
+                            <span class="leak-location">Position: 320m</span>
+                            <span class="leak-severity medium">Medium Severity</span>
+                        </div>
+                        <div class="leak-details">
+                            <span>Flow Rate: 0.8 L/min</span>
+                            <span>Detected: 1 hour ago</span>
+                        </div>
+                        <button class="action-btn-small" onclick="viewLeakDetails(320)">
+                            <i class="fas fa-eye"></i>
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blockage Detection -->
+            <div class="analysis-card">
+                <h3><i class="fas fa-ban"></i> Blockage Detection</h3>
+                <div class="blockage-list">
+                    <div class="blockage-item">
+                        <div class="blockage-info">
+                            <span class="blockage-location">Position: 320m</span>
+                            <span class="blockage-severity high">Complete Blockage</span>
+                        </div>
+                        <div class="blockage-details">
+                            <span>Blockage Type: Debris</span>
+                            <span>Estimated Size: 15cm diameter</span>
+                        </div>
+                        <button class="action-btn-small" onclick="viewBlockageDetails(320)">
+                            <i class="fas fa-eye"></i>
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Visualization -->
+            <div class="analysis-card full-width">
+                <h3><i class="fas fa-chart-line"></i> Data Visualization</h3>
+                <div class="chart-container">
+                    <canvas id="dataChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Data Summary -->
+            <div class="analysis-card full-width">
+                <h3><i class="fas fa-chart-bar"></i> Data Summary</h3>
+                <div class="data-summary">
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <i class="fas fa-thermometer-half"></i>
+                            <div class="summary-content">
+                                <h4>Temperature Range</h4>
+                                <p>15°C - 25°C</p>
+                                <span class="summary-status normal">Normal</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <div class="summary-content">
+                                <h4>Pressure Range</h4>
+                                <p>1.5 - 3.2 bar</p>
+                                <span class="summary-status normal">Normal</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-tint"></i>
+                            <div class="summary-content">
+                                <h4>Flow Rate</h4>
+                                <p>0.5 - 2.8 L/min</p>
+                                <span class="summary-status warning">Variable</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div class="summary-content">
+                                <h4>Alerts</h4>
+                                <p>3 Active</p>
+                                <span class="summary-status danger">Critical</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Export Options -->
+        <section class="export-section">
+            <h3>Export Data</h3>
+            <div class="export-buttons">
+                <button class="export-btn" onclick="exportData('pdf')">
+                    <i class="fas fa-file-pdf"></i>
+                    Export as PDF
+                </button>
+                <button class="export-btn" onclick="exportData('excel')">
+                    <i class="fas fa-file-excel"></i>
+                    Export as Excel
+                </button>
+                <button class="export-btn" onclick="exportData('csv')">
+                    <i class="fas fa-file-csv"></i>
+                    Export as CSV
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Pipe Investigation Ball System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

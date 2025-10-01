@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipe Mapping - Pipe Investigation Ball</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-search"></i>
+                <span>Pipe Investigation Ball</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+                <li><a href="pipe-mapping.html" class="nav-link active">Pipe Mapping</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+                <li><button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="mapping-header">
+            <h1>Pipe Mapping System</h1>
+            <p>Interactive visualization of pipeline infrastructure with real-time monitoring</p>
+            <div class="mapping-controls">
+                <div class="control-group">
+                    <label for="pipeSelect">Select Pipeline:</label>
+                    <select id="pipeSelect">
+                        <option value="main">Main Pipeline</option>
+                        <option value="secondary">Secondary Pipeline</option>
+                        <option value="backup">Backup Pipeline</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="viewMode">View Mode:</label>
+                    <select id="viewMode">
+                        <option value="overview">Overview</option>
+                        <option value="detailed">Detailed</option>
+                        <option value="issues">Issues Only</option>
+                    </select>
+                </div>
+                <button class="refresh-btn" onclick="refreshPipeMap()">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh Map
+                </button>
+            </div>
+        </section>
+
+        <section class="pipe-mapping-section">
+            <!-- Pipe Map Visualization -->
+            <div class="mapping-card">
+                <h3><i class="fas fa-map"></i> Pipeline Map</h3>
+                <div class="pipe-map-container">
+                    <div class="pipe-line-visual">
+                        <div class="pipe-start-marker">
+                            <i class="fas fa-play"></i>
+                            <span>Start (0m)</span>
+                        </div>
+                        <div class="pipe-line">
+                            <!-- Markers will be dynamically added here -->
+                        </div>
+                        <div class="pipe-end-marker">
+                            <i class="fas fa-stop"></i>
+                            <span>End (500m)</span>
+                        </div>
+                    </div>
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <i class="fas fa-robot"></i>
+                            <span>Investigation Ball</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-tint"></i>
+                            <span>Leak Point</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-ban"></i>
+                            <span>Blockage</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Normal Section</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Status -->
+            <div class="mapping-card">
+                <h3><i class="fas fa-broadcast-tower"></i> Real-time Status</h3>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="status-label">Active Balls</span>
+                        <span class="status-value" id="activeBalls">2</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Total Distance</span>
+                        <span class="status-value">500m</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Issues Detected</span>
+                        <span class="status-value" id="issuesDetected">3</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Last Update</span>
+                        <span class="status-value">2 min ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Issue Details -->
+            <div class="mapping-card">
+                <h3><i class="fas fa-exclamation-triangle"></i> Issue Details</h3>
+                <div class="issue-details">
+                    <div class="issue-item">
+                        <div class="issue-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="issue-info">
+                            <h4>Leak at 150m</h4>
+                            <p>Severity: High | Flow Rate: 2.3 L/min</p>
+                            <span class="issue-time">Detected 2 hours ago</span>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="action-btn-small" onclick="viewIssueDetails('leak-150')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="issue-item">
+                        <div class="issue-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <div class="issue-info">
+                            <h4>Blockage at 320m</h4>
+                            <p>Type: Debris | Size: 15cm diameter</p>
+                            <span class="issue-time">Detected 1 hour ago</span>
+                        </div>
+                        <div class="issue-actions">
+                            <button class="action-btn-small" onclick="viewIssueDetails('blockage-320')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ball Tracking -->
+            <div class="mapping-card">
+                <h3><i class="fas fa-robot"></i> Ball Tracking</h3>
+                <div class="ball-tracking">
+                    <div class="ball-item">
+                        <div class="ball-info">
+                            <span class="ball-id">Ball #001</span>
+                            <span class="ball-position">Position: 150m</span>
+                        </div>
+                        <div class="ball-status">
+                            <span class="status-indicator active"></span>
+                            <span>Active</span>
+                        </div>
+                        <div class="ball-data">
+                            <span>Speed: 2.5 m/s</span>
+                            <span>Temp: 18°C</span>
+                            <span>Pressure: 2.3 bar</span>
+                        </div>
+                    </div>
+                    <div class="ball-item">
+                        <div class="ball-info">
+                            <span class="ball-id">Ball #002</span>
+                            <span class="ball-position">Position: 320m</span>
+                        </div>
+                        <div class="ball-status">
+                            <span class="status-indicator warning"></span>
+                            <span>Warning</span>
+                        </div>
+                        <div class="ball-data">
+                            <span>Speed: 1.8 m/s</span>
+                            <span>Temp: 19°C</span>
+                            <span>Pressure: 2.1 bar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Controls -->
+        <section class="map-controls">
+            <h3>Map Controls</h3>
+            <div class="control-buttons">
+                <button class="control-btn" onclick="zoomIn()">
+                    <i class="fas fa-search-plus"></i>
+                    Zoom In
+                </button>
+                <button class="control-btn" onclick="zoomOut()">
+                    <i class="fas fa-search-minus"></i>
+                    Zoom Out
+                </button>
+                <button class="control-btn" onclick="resetView()">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                    Reset View
+                </button>
+                <button class="control-btn" onclick="toggleFullscreen()">
+                    <i class="fas fa-expand"></i>
+                    Fullscreen
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Pipe Investigation Ball System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Pipe Investigation Ball</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-search"></i>
+                <span>Pipe Investigation Ball</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+                <li><a href="pipe-mapping.html" class="nav-link">Pipe Mapping</a></li>
+                <li><a href="profile.html" class="nav-link active">Profile</a></li>
+                <li><button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="profile-header">
+            <div class="profile-avatar">
+                <img src="https://via.placeholder.com/120x120/4A90E2/FFFFFF?text=JD" alt="Profile Picture" id="profileImage">
+                <button class="change-avatar-btn" onclick="changeAvatar()">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <div class="avatar-status">
+                    <div class="status-indicator online"></div>
+                    <span>Online</span>
+                </div>
+            </div>
+            <div class="profile-info">
+                <h1 id="userName">John Doe</h1>
+                <p id="userRole">Senior Engineer</p>
+                <p id="userEmail">john.doe@company.com</p>
+                <div class="profile-stats">
+                    <div class="stat" onclick="showStatDetails('investigations')">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">Investigations</span>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12%</span>
+                        </div>
+                    </div>
+                    <div class="stat" onclick="showStatDetails('issues')">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Issues Found</span>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>-5%</span>
+                        </div>
+                    </div>
+                    <div class="stat" onclick="showStatDetails('success')">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Success Rate</span>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+3%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-content">
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="showTab('personal')">
+                    <i class="fas fa-user"></i>
+                    Personal Info
+                </button>
+                <button class="tab-btn" onclick="showTab('settings')">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </button>
+                <button class="tab-btn" onclick="showTab('history')">
+                    <i class="fas fa-history"></i>
+                    Investigation History
+                </button>
+                <button class="tab-btn" onclick="showTab('notifications')">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                </button>
+            </div>
+
+            <!-- Personal Information Tab -->
+            <div class="tab-content active" id="personalTab">
+                <div class="profile-form">
+                    <h3>Personal Information</h3>
+                    <form id="personalForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" value="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" value="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="john.doe@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" value="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department" value="Engineering">
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <select id="role">
+                                <option value="engineer">Engineer</option>
+                                <option value="technician">Technician</option>
+                                <option value="manager">Manager</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="save-btn">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settingsTab">
+                <div class="settings-section">
+                    <h3>Account Settings</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Change Password</h4>
+                            <p>Update your account password</p>
+                        </div>
+                        <button class="setting-btn" onclick="showPasswordModal()">
+                            <i class="fas fa-key"></i>
+                            Change Password
+                        </button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Two-Factor Authentication</h4>
+                            <p>Add an extra layer of security</p>
+                        </div>
+                        <button class="setting-btn">
+                            <i class="fas fa-shield-alt"></i>
+                            Enable 2FA
+                        </button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Data Export</h4>
+                            <p>Download your investigation data</p>
+                        </div>
+                        <button class="setting-btn" onclick="exportUserData()">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Privacy Settings</h3>
+                    <div class="privacy-option">
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <div class="privacy-info">
+                            <h4>Email Notifications</h4>
+                            <p>Receive email updates about investigations</p>
+                        </div>
+                    </div>
+                    <div class="privacy-option">
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <div class="privacy-info">
+                            <h4>Data Sharing</h4>
+                            <p>Allow sharing of investigation data with team</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investigation History Tab -->
+            <div class="tab-content" id="historyTab">
+                <div class="history-section">
+                    <h3>Investigation History</h3>
+                    <div class="history-filters">
+                        <select id="historyFilter">
+                            <option value="all">All Investigations</option>
+                            <option value="completed">Completed</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                        <input type="date" id="historyDate">
+                    </div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="history-details">
+                                <h4>Main Pipeline Investigation</h4>
+                                <p>Investigation ID: INV-2024-001</p>
+                                <p>Duration: 2 hours 30 minutes</p>
+                                <p>Issues Found: 3 leaks, 1 blockage</p>
+                            </div>
+                            <div class="history-status completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Completed</span>
+                            </div>
+                            <div class="history-actions">
+                                <button class="action-btn-small" onclick="viewInvestigation('INV-2024-001')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="action-btn-small" onclick="downloadReport('INV-2024-001')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="history-details">
+                                <h4>Secondary Pipeline Check</h4>
+                                <p>Investigation ID: INV-2024-002</p>
+                                <p>Duration: 1 hour 15 minutes</p>
+                                <p>Issues Found: 1 minor leak</p>
+                            </div>
+                            <div class="history-status completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Completed</span>
+                            </div>
+                            <div class="history-actions">
+                                <button class="action-btn-small" onclick="viewInvestigation('INV-2024-002')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="action-btn-small" onclick="downloadReport('INV-2024-002')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div class="tab-content" id="notificationsTab">
+                <div class="notifications-section">
+                    <h3>Notification Settings</h3>
+                    <div class="notification-settings">
+                        <div class="notification-group">
+                            <h4>Investigation Alerts</h4>
+                            <div class="notification-option">
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>New investigation started</span>
+                            </div>
+                            <div class="notification-option">
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Investigation completed</span>
+                            </div>
+                            <div class="notification-option">
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Investigation failed</span>
+                            </div>
+                        </div>
+                        <div class="notification-group">
+                            <h4>Issue Alerts</h4>
+                            <div class="notification-option">
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Leak detected</span>
+                            </div>
+                            <div class="notification-option">
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Blockage detected</span>
+                            </div>
+                            <div class="notification-option">
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                                <span>System maintenance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Password Change Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="close-btn" onclick="closePasswordModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closePasswordModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Pipe Investigation Ball System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

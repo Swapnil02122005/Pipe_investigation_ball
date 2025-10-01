@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipe Investigation Ball - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-search"></i>
+                <span>Pipe Investigation Ball</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+                <li><a href="pipe-mapping.html" class="nav-link">Pipe Mapping</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+                <li><button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Advanced Pipe Investigation System</h1>
+                <p>Real-time monitoring and analysis of pipe conditions using intelligent investigation balls</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>Live Monitoring</h3>
+                        <p>Real-time pipe inspection</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Precise Location</h3>
+                        <p>Accurate leak detection</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Data Analysis</h3>
+                        <p>Comprehensive reporting</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard">
+            <h2>Current Investigation Status</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-robot"></i> Active Balls</h3>
+                    <div class="ball-status">
+                        <div class="ball-item">
+                            <span class="ball-id">Ball #001</span>
+                            <span class="ball-location">Position: 150m</span>
+                            <span class="ball-status-indicator active">Active</span>
+                        </div>
+                        <div class="ball-item">
+                            <span class="ball-id">Ball #002</span>
+                            <span class="ball-location">Position: 320m</span>
+                            <span class="ball-status-indicator warning">Warning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Recent Issues</h3>
+                    <div class="issues-list">
+                        <div class="issue-item">
+                            <i class="fas fa-tint"></i>
+                            <span>Leak detected at 150m</span>
+                            <span class="severity high">High</span>
+                        </div>
+                        <div class="issue-item">
+                            <i class="fas fa-ban"></i>
+                            <span>Blockage at 320m</span>
+                            <span class="severity medium">Medium</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-pie"></i> System Overview</h3>
+                    <div class="system-overview">
+                        <div class="overview-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Last Update: 2 minutes ago</span>
+                        </div>
+                        <div class="overview-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>System Status: Operational</span>
+                        </div>
+                        <div class="overview-item">
+                            <i class="fas fa-database"></i>
+                            <span>Data Points: 1,247</span>
+                        </div>
+                        <div class="overview-item">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Auto-Refresh: Enabled</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-buttons">
+                <button class="action-btn" onclick="location.href='analysis.html'">
+                    <i class="fas fa-chart-bar"></i>
+                    View Analysis
+                </button>
+                <button class="action-btn" onclick="location.href='profile.html'">
+                    <i class="fas fa-user"></i>
+                    Manage Profile
+                </button>
+                <button class="action-btn" onclick="startNewInvestigation()">
+                    <i class="fas fa-play"></i>
+                    Start New Investigation
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Pipe Investigation Ball System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
